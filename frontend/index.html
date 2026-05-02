@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroSight - Radiology Assistant</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="app-layout">
+
+        <!-- Left Panel: Upload, History, Details, Metrics -->
+        <aside class="panel panel-left">
+            <div class="panel-section">
+                <h2 class="panel-title">Upload Scan</h2>
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">
+                        <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+                            <path d="M24 32V16M24 16L18 22M24 16L30 22" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M8 32V36C8 38.2 9.8 40 12 40H36C38.2 40 40 38.2 40 36V32" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <p class="upload-text">Drop <strong>.nii.gz</strong> file here</p>
+                    <p class="upload-subtext">or click to browse</p>
+                    <input type="file" id="fileInput" accept=".nii,.nii.gz,.gz" hidden>
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Processing...</p>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h2 class="panel-title">Scan History</h2>
+                <div class="scan-list" id="scanList">
+                    <p class="empty-state">No scans yet</p>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h2 class="panel-title">Segmentation Metrics</h2>
+                <div class="metrics-container" id="metricsContainer">
+                    <p class="empty-state">No data yet</p>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- 2D Slice Viewer -->
+        <div class="panel panel-viewer">
+            <div class="viewer-header">
+                <h2 class="panel-title">2D Slice Viewer</h2>
+                <div class="viewer-controls">
+                    <div class="axis-selector">
+                        <button class="axis-btn active" data-axis="z">Axial</button>
+                        <button class="axis-btn" data-axis="y">Coronal</button>
+                        <button class="axis-btn" data-axis="x">Sagittal</button>
+                    </div>
+                    <label class="toggle-label">
+                        <input type="checkbox" id="overlayToggle" checked>
+                        <span class="toggle-switch"></span>
+                        Overlay
+                    </label>
+                </div>
+            </div>
+            <div class="slice-viewer-container">
+                <canvas id="sliceCanvas" width="480" height="480"></canvas>
+                <div class="slice-empty" id="sliceEmpty">
+                    <p>Upload a scan to view slices</p>
+                </div>
+            </div>
+            <div class="slice-slider-container" id="sliceSliderContainer" style="display: none;">
+                <input type="range" id="sliceSlider" min="0" max="100" value="50" class="slice-slider">
+                <span class="slice-index" id="sliceIndex">0 / 0</span>
+            </div>
+        </div>
+
+        <!-- 3D Viewer -->
+        <div class="panel panel-viewer">
+            <div class="viewer-header viewer-header-2row">
+                <div class="viewer-header-row">
+                    <h2 class="panel-title">3D Reconstruction</h2>
+                    <div class="viewer-controls">
+                        <div class="label-toggles" id="labelToggles"></div>
+                        <label class="toggle-label sync-toggle-label">
+                            <input type="checkbox" id="syncToggle">
+                            <span class="toggle-switch"></span>
+                            Sync
+                        </label>
+                    </div>
+                </div>
+                <div class="viewer-header-row">
+                    <div class="viewer-controls">
+                        <div class="axis-selector">
+                            <button class="axis-btn" id="camTop">Top</button>
+                            <button class="axis-btn" id="camFront">Front</button>
+                            <button class="axis-btn" id="camSide">Side</button>
+                            <button class="axis-btn" id="camReset">Reset</button>
+                        </div>
+                        <label class="toggle-label">
+                            <input type="checkbox" id="autoRotateToggle">
+                            <span class="toggle-switch"></span>
+                            Spin
+                        </label>
+                        <label class="toggle-label">
+                            <input type="checkbox" id="wireframeToggle">
+                            <span class="toggle-switch"></span>
+                            Wireframe
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="three-container" id="threeContainer">
+                <div class="three-empty" id="threeEmpty">
+                    <p>3D model will appear after segmentation</p>
+                </div>
+            </div>
+            <div class="slice-slider-container" id="clipSliderContainer" style="display:none;">
+                <span class="slider-label">Cross-section</span>
+                <input type="range" id="clipSlider" class="slice-slider">
+                <span class="slice-index" id="clipLabel">Full</span>
+            </div>
+        </div>
+
+    </main>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="js/app.js"></script>
+
+    <!-- Region Info Panel -->
+    <div id="regionInfoPanel" class="region-info-panel">
+        <div class="region-info-header" id="regionInfoHeader">
+            <div class="region-info-title">
+                <span class="region-dot" id="regionDot"></span>
+                <span id="regionName">—</span>
+            </div>
+            <button class="region-info-close">×</button>
+        </div>
+        <div class="region-info-body">
+            <div class="region-info-metrics" id="regionMetrics"></div>
+            <div class="region-info-ai">
+                <div class="region-info-ai-title">AI Analysis</div>
+                <div class="region-info-ai-body" id="regionExplanation">
+                    <div class="region-spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hover label tooltip -->
+    <div id="hoverTooltip" class="hover-tooltip" style="display:none;"></div>
+</body>
+</html>

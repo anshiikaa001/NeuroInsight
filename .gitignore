@@ -1,0 +1,7 @@
+venv/
+models/
+outputs/
+*.nii
+*.nii.gz
+node_modules/
+.env

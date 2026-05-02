@@ -1,0 +1,722 @@
+/* ==============================
+   EchoSeg - Dark Medical UI Theme
+   ============================== */
+
+:root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #111827;
+    --bg-panel: #151c2c;
+    --bg-card: #1a2235;
+    --bg-hover: #1f2b42;
+    --border: #2a3550;
+    --border-light: #354160;
+
+    --text-primary: #e8ecf4;
+    --text-secondary: #8b95a8;
+    --text-muted: #5a6477;
+
+    --accent: #00d4ff;
+    --accent-dim: #0090b0;
+    --accent-glow: rgba(0, 212, 255, 0.15);
+
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --error: #ef4444;
+    --info: #3b82f6;
+
+    --label-ncr: #ef4444;
+    --label-ed: #22c55e;
+    --label-et: #3b82f6;
+
+    --radius: 8px;
+    --radius-lg: 12px;
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    --transition: 0.2s ease;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    min-height: 0;
+}
+
+/* === Top Bar === */
+.nav-subtitle {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background: var(--bg-card);
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--warning);
+}
+
+.status-dot.status-ok { background: var(--success); }
+.status-dot.status-error { background: var(--error); }
+.status-dot.status-info { background: var(--info); }
+
+/* === App Layout === */
+.app-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr 1fr;
+    height: 100vh;
+    gap: 1px;
+    background: var(--border);
+}
+
+.panel {
+    background: var(--bg-panel);
+    overflow-y: auto;
+}
+
+.panel-left {
+    padding: 16px;
+    overflow-y: auto;
+}
+
+/* Viewer panels sit side-by-side and fill their grid cell exactly */
+.panel-viewer {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg-primary);
+}
+
+.panel-section {
+    margin-bottom: 20px;
+}
+
+.panel-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+/* === Upload Zone === */
+.upload-zone {
+    border: 2px dashed var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 28px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+}
+
+.upload-icon {
+    margin-bottom: 8px;
+}
+
+.upload-text {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.upload-subtext {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* === Progress === */
+.upload-progress {
+    margin-top: 12px;
+}
+
+.progress-bar {
+    height: 4px;
+    background: var(--bg-card);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), #7c3aed);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.progress-fill.indeterminate {
+    width: 30%;
+    animation: indeterminate 1.5s infinite ease-in-out;
+}
+
+@keyframes indeterminate {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(400%); }
+}
+
+.progress-text {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    text-align: center;
+}
+
+/* === Scan List === */
+.scan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.scan-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background var(--transition);
+    border: 1px solid transparent;
+}
+
+.scan-item:hover {
+    background: var(--bg-hover);
+}
+
+.scan-item.active {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+}
+
+.scan-item-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: var(--bg-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.scan-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.scan-item-name {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.scan-item-date {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.empty-state {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* === Viewer Sections === */
+.viewer-section {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-panel);
+}
+
+.viewer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.viewer-header .panel-title {
+    margin-bottom: 0;
+}
+
+/* Two-row variant for the 3D viewer (many controls) */
+.viewer-header-2row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 8px 16px;
+}
+
+.viewer-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.viewer-header-row .panel-title {
+    margin-bottom: 0;
+}
+
+.viewer-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* === Axis Buttons === */
+.axis-selector {
+    display: flex;
+    gap: 2px;
+    background: var(--bg-card);
+    border-radius: 6px;
+    padding: 2px;
+}
+
+.axis-btn {
+    padding: 4px 10px;
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all var(--transition);
+}
+
+.axis-btn.active {
+    background: var(--accent);
+    color: var(--bg-primary);
+    font-weight: 600;
+}
+
+/* === Toggle Switch === */
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.toggle-label input { display: none; }
+
+.toggle-switch {
+    width: 32px;
+    height: 18px;
+    background: var(--bg-card);
+    border-radius: 9px;
+    position: relative;
+    transition: background var(--transition);
+    border: 1px solid var(--border);
+}
+
+.toggle-switch::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: var(--text-secondary);
+    border-radius: 50%;
+    top: 1px;
+    left: 1px;
+    transition: all var(--transition);
+}
+
+.toggle-label input:checked + .toggle-switch {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+}
+
+.toggle-label input:checked + .toggle-switch::after {
+    transform: translateX(14px);
+    background: var(--accent);
+}
+
+/* === Slice Viewer === */
+.slice-viewer-container {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-primary);
+}
+
+#sliceCanvas {
+    max-width: 100%;
+    max-height: 100%;
+    image-rendering: pixelated;
+}
+
+.slice-empty, .three-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.slice-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.slice-slider {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    background: var(--bg-card);
+    border-radius: 2px;
+    outline: none;
+}
+
+.slice-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--accent);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.slice-index {
+    font-size: 12px;
+    color: var(--text-secondary);
+    min-width: 60px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Sync toggle gets a left separator to distinguish it from local controls */
+.sync-toggle-label {
+    padding-left: 10px;
+    border-left: 1px solid var(--border);
+    margin-left: 2px;
+}
+
+.slider-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* === 3D Viewer === */
+.three-container {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-primary);
+}
+
+.three-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.label-toggles {
+    display: flex;
+    gap: 6px;
+}
+
+.label-toggle-btn {
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.label-toggle-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-glow);
+}
+
+.label-toggle-btn .label-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+/* === Metrics Panel === */
+.metrics-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.metric-card {
+    padding: 12px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border-left: 3px solid var(--accent);
+}
+
+.metric-card.ncr { border-left-color: var(--label-ncr); }
+.metric-card.ed { border-left-color: var(--label-ed); }
+.metric-card.et { border-left-color: var(--label-et); }
+
+.metric-name {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.metric-value {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.metric-unit {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.metric-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+
+
+/* === FL Status === */
+.fl-status {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 12px;
+}
+
+.fl-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.fl-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.fl-commands {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.command-block {
+    background: var(--bg-primary);
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.command-label {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.command-block code {
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    font-size: 12px;
+    color: var(--accent);
+}
+
+/* === Region Info Panel === */
+.region-info-panel {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 300px;
+    max-height: calc(100vh - 80px);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    z-index: 200;
+    transform: translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.region-info-panel.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+.region-info-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: var(--bg-secondary);
+    flex-shrink: 0;
+}
+.region-info-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.region-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.region-info-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 18px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 2px;
+}
+.region-info-close:hover { color: var(--text-primary); }
+
+.region-info-body {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+}
+.region-info-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+}
+.ri-metric {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 80px;
+    background: var(--bg-hover);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+}
+.ri-metric.ri-full { flex-basis: 100%; }
+.ri-val { font-size: 16px; font-weight: 700; }
+.ri-unit, .ri-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; }
+
+.region-info-ai { padding: 12px 14px; }
+.region-info-ai-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+.region-info-ai-body {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    min-height: 60px;
+}
+
+/* Spinner */
+.region-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 12px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* === Hover Tooltip === */
+.hover-tooltip {
+    position: fixed;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    pointer-events: none;
+    z-index: 300;
+    white-space: nowrap;
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-light);
+}
