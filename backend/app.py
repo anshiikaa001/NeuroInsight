@@ -1,5 +1,5 @@
 """
-EchoSeg Flask API Server.
+NeuroInsight Flask API Server.
 Serves the frontend, handles scan uploads, runs segmentation + reconstruction,
 and provides slice/mesh/metrics endpoints.
 """

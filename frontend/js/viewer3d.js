@@ -122,7 +122,7 @@ export function initViewer3D() {
             pointerDownPos = null;
             if (Math.sqrt(dx * dx + dy * dy) > 5) return;
             if (hoveredLabel !== null) {
-                document.dispatchEvent(new CustomEvent('neurosight:regionclick',
+                document.dispatchEvent(new CustomEvent('neuroInsight:regionclick',
                     { detail: { labelId: hoveredLabel } }));
             }
         });
@@ -461,7 +461,7 @@ export function initViewer3D() {
         const max = parseFloat(clipSlider.max);
         const val = parseFloat(clipSlider.value);
         const fraction = max > min ? (val - min) / (max - min) : 0;
-        document.dispatchEvent(new CustomEvent('neurosight:clipmove', { detail: { fraction } }));
+        document.dispatchEvent(new CustomEvent('neuroInsight:clipmove', { detail: { fraction } }));
     }
 
     function setFraction(fraction) {

@@ -1,5 +1,5 @@
 /**
- * EchoSeg - Region Info Panel
+ * NeuroInsight - Region Info Panel
  * Shows per-region metrics and AI explanation when a tumor region is clicked.
  */
 

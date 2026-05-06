@@ -1,5 +1,5 @@
 /**
- * EchoSeg - Main Application Controller
+ * NeuroInsight - Main Application Controller
  * Wires together upload, slice viewer, 3D viewer, and metrics modules.
  */
 import { initUpload } from './upload.js';
@@ -32,9 +32,9 @@ async function loadScan(scanId) {
         state.sliceInfo = sliceInfo;
         state.metricsData = metricsData;
 
-        window.echoSegSliceViewer?.loadScan(scanId, sliceInfo);
-        window.echoSegViewer3D?.loadScan(scanId);
-        window.echoSegMetrics?.updateMetrics(metricsData);
+        window.neuroInsightSliceViewer?.loadScan(scanId, sliceInfo);
+        window.neuroInsightViewer3D?.loadScan(scanId);
+        window.neuroInsightMetrics?.updateMetrics(metricsData);
 
     } catch (err) {
         console.error('Failed to load scan:', err);
@@ -106,28 +106,28 @@ function initSync() {
     });
 
     // 2D slice moved → push fraction to 3D clip
-    document.addEventListener('neurosight:slicemove', (e) => {
-        if (syncing) window.echoSegViewer3D?.setFraction(e.detail.fraction);
+    document.addEventListener('neuroInsight:slicemove', (e) => {
+        if (syncing) window.neuroInsightViewer3D?.setFraction(e.detail.fraction);
     });
 
     // 3D clip moved → push fraction to 2D slice
-    document.addEventListener('neurosight:clipmove', (e) => {
-        if (syncing) window.echoSegSliceViewer?.setFraction(e.detail.fraction);
+    document.addEventListener('neuroInsight:clipmove', (e) => {
+        if (syncing) window.neuroInsightSliceViewer?.setFraction(e.detail.fraction);
     });
 }
 
 async function init() {
     initUpload(onUploadComplete);
-    window.echoSegSliceViewer = initSliceViewer();
-    window.echoSegViewer3D = initViewer3D();
-    window.echoSegMetrics = initMetrics();
-    window.echoSegRegionInfo = initRegionInfo();
+    window.neuroInsightSliceViewer = initSliceViewer();
+    window.neuroInsightViewer3D = initViewer3D();
+    window.neuroInsightMetrics = initMetrics();
+    window.neuroInsightRegionInfo = initRegionInfo();
     initSync();
 
-    document.addEventListener('neurosight:regionclick', (e) => {
+    document.addEventListener('neuroInsight:regionclick', (e) => {
         const { labelId } = e.detail;
         if (state.currentScanId) {
-            window.echoSegRegionInfo?.show(state.currentScanId, labelId, state.metricsData);
+            window.neuroInsightRegionInfo?.show(state.currentScanId, labelId, state.metricsData);
         }
     });
 

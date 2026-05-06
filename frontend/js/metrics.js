@@ -1,5 +1,5 @@
 /**
- * EchoSeg - Metrics Display Module
+ * NeuroInsight - Metrics Display Module
  * Shows segmentation volumes, Dice scores, and FL status.
  */
 

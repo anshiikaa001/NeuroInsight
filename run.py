@@ -1,4 +1,4 @@
-"""EchoSeg - Advanced Medical Imaging Tool
+"""NeuroInsight - Advanced Medical Imaging Tool
 Single entry point to launch the application.
 """
 import argparse
@@ -45,7 +45,7 @@ def _find_brats_root(base_path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="EchoSeg - Radiology Assistant")
+    parser = argparse.ArgumentParser(description="NeuroInsight - Radiology Assistant")
     sub = parser.add_subparsers(dest="command", help="Command to run")
 
     serve_parser = sub.add_parser("serve", help="Start the web application")

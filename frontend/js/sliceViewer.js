@@ -1,5 +1,5 @@
 /**
- * EchoSeg - 2D Slice Viewer
+ * NeuroInsight - 2D Slice Viewer
  * Canvas-based viewer with axis selection, slice navigation, and segmentation overlay.
  */
 
@@ -208,7 +208,7 @@ export function initSliceViewer() {
         const [r, g, b] = ctx.getImageData(cx, cy, 1, 1).data;
         const label = classifyPixel(r, g, b);
         if (label) {
-            document.dispatchEvent(new CustomEvent('neurosight:regionclick',
+            document.dispatchEvent(new CustomEvent('neuroInsight:regionclick',
                 { detail: { labelId: label } }));
         }
     });
@@ -216,7 +216,7 @@ export function initSliceViewer() {
     function emitFraction() {
         const max = getMaxForAxis() - 1;
         const fraction = max > 0 ? currentSlice / max : 0;
-        document.dispatchEvent(new CustomEvent('neurosight:slicemove', { detail: { fraction } }));
+        document.dispatchEvent(new CustomEvent('neuroInsight:slicemove', { detail: { fraction } }));
     }
 
     // Called by app.js sync logic — moves slice to fraction without re-emitting

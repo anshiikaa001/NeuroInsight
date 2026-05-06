@@ -18,7 +18,7 @@ from backend.segmentation.unet import build_model
 from backend.segmentation.train import BraTSDataset, CombinedLoss
 
 
-class EchoSegClient(fl.client.NumPyClient):
+class NeuroInsightClient(fl.client.NumPyClient):
     """Flower client that trains U-Net on local clinic data."""
 
     def __init__(self, data_dir, local_epochs=1):
@@ -100,7 +100,7 @@ def start_client(data_dir, server_address="127.0.0.1:8080"):
     print(f"Starting FL client, connecting to {server_address}")
     print(f"  Local data: {data_dir}")
 
-    client = EchoSegClient(data_dir)
+    client = NeuroInsightClient(data_dir)
     fl.client.start_numpy_client(server_address=server_address, client=client)
 
 

@@ -95,7 +95,7 @@ def smooth_and_decimate(verts, faces, smooth_iterations=30, target_reduction=0.7
 def export_obj(verts, faces, output_path, normals=None):
     """Export mesh as Wavefront OBJ file."""
     with open(output_path, "w") as f:
-        f.write("# EchoSeg generated mesh\n")
+        f.write("# NeuroInsight generated mesh\n")
         for v in verts:
             f.write(f"v {v[0]:.6f} {v[1]:.6f} {v[2]:.6f}\n")
 
@@ -155,7 +155,7 @@ def generate_combined_mesh(label_volumes, voxel_spacing, scan_id, smooth=True):
 
     vertex_offset = 0
     with open(combined_path, "w") as f:
-        f.write("# EchoSeg combined segmentation mesh\n\n")
+        f.write("# NeuroInsight combined segmentation mesh\n\n")
 
         for label_id, binary_vol in label_volumes.items():
             label_name = LABEL_NAMES.get(label_id, f"label_{label_id}").replace(" ", "_")

@@ -1,5 +1,5 @@
 /**
- * EchoSeg - Upload Module
+ * NeuroInsight - Upload Module
  * Handles drag-and-drop and click-to-browse file uploads.
  */
 
