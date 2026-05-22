@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NeuroInsight - Radiology Assistant</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
     <main class="app-layout">
 
@@ -16,8 +18,10 @@
                 <div class="upload-zone" id="uploadZone">
                     <div class="upload-icon">
                         <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-                            <path d="M24 32V16M24 16L18 22M24 16L30 22" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M8 32V36C8 38.2 9.8 40 12 40H36C38.2 40 40 38.2 40 36V32" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M24 32V16M24 16L18 22M24 16L30 22" stroke="#00d4ff" stroke-width="2"
+                                stroke-linecap="round" />
+                            <path d="M8 32V36C8 38.2 9.8 40 12 40H36C38.2 40 40 38.2 40 36V32" stroke="#555"
+                                stroke-width="2" stroke-linecap="round" />
                         </svg>
                     </div>
                     <p class="upload-text">Drop <strong>.nii.gz</strong> file here</p>
@@ -44,7 +48,12 @@
                 <div class="metrics-container" id="metricsContainer">
                     <p class="empty-state">No data yet</p>
                 </div>
-            </div>
+
+                <div class="metrics-actions">
+                    <button id="analyticsBtn" class="action-btn">
+                        View Detailed Analysis
+                    </button>
+                </div>
 
         </aside>
 
@@ -158,4 +167,5 @@
     <!-- Hover label tooltip -->
     <div id="hoverTooltip" class="hover-tooltip" style="display:none;"></div>
 </body>
+
 </html>

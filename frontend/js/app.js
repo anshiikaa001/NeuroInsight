@@ -45,9 +45,15 @@ async function loadScan(scanId) {
 function onUploadComplete(data) {
     state.scanData = data;
     state.currentScanId = data.scan_id;
+    
+    localStorage.setItem(
+        "currentScanId",
+        data.scan_id
+    );
 
     addScanToHistory(data);
     loadScan(data.scan_id);
+
 }
 
 function addScanToHistory(data) {
@@ -131,7 +137,14 @@ async function init() {
         }
     });
 
+    document.getElementById("analyticsBtn")
+    ?.addEventListener("click", () => {
+
+    window.location.href = "/evaluation";
+    });
+   
     await loadExistingScans();
 }
 
 document.addEventListener('DOMContentLoaded', init);
+

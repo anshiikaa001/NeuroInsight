@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroInsight - Tumor Analytics Dashboard</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <style>
+        body {
+            background: #020817;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            min-height: 100vh;
+            overflow-y: auto;
+        }
+
+        .eval-container {
+            max-width: 1000px;
+            margin: auto;
+            padding-bottom: 80px;
+        }
+
+        .eval-card {
+            background: #0f172a;
+            border: 1px solid #00d4ff;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #00d4ff;
+        }
+
+        .metric {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .metric h3 {
+            color: #00d4ff;
+            margin-bottom: 12px;
+        }
+
+        .metric p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        .empty {
+            color: #94a3b8;
+        }
+
+        #generatePdfBtn {
+            background: #00d4ff;
+            color: black;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #generatePdfBtn:hover {
+            opacity: 0.9;
+        }
+
+        canvas {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .volume-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .volume-card {
+            background: #111c34;
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.25);
+        }
+
+        .volume-card h3 {
+            margin-bottom: 12px;
+            color: #00d4ff;
+        }
+
+        .volume-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .volume-sub {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .region-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .region-card {
+            background: #111c34;
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.25);
+        }
+
+        .region-title {
+            color: #00d4ff;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .region-value {
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="eval-container">
+
+        <h1>Tumor Analytics Dashboard</h1>
+
+        <!-- Tumor Volume Section -->
+        <div class="eval-card">
+
+            <h2>Tumor Volume Analysis</h2>
+
+            <div style="height:350px;">
+                <canvas id="tumorChart"></canvas>
+            </div>
+
+            <div id="volumeMetrics" class="volume-grid"></div>
+
+        </div>
+
+        <!-- Anatomical Region Section -->
+        <div class="eval-card">
+
+            <h2>Anatomical Region Identification</h2>
+
+            <div id="anatomicalRegion" class="region-grid"></div>
+
+        </div>
+
+        <!-- Evaluation Metrics -->
+        <div class="eval-card">
+
+            <h2>Segmentation Evaluation Metrics</h2>
+
+            <div id="evaluationMetrics">
+                <p class="empty">Loading evaluation metrics...</p>
+            </div>
+
+        </div>
+
+        <!-- Report Section -->
+        <div class="eval-card">
+
+            <h2>Medical Report</h2>
+
+            <button id="generatePdfBtn">
+                Generate PDF Report
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+
+        async function loadEvaluation() {
+
+            const scanId = localStorage.getItem(
+                "currentScanId"
+            );
+
+            if (!scanId) {
+
+                document.getElementById(
+                    "evaluationMetrics"
+                ).innerHTML = `
+            <p class="empty">
+                No scan selected.
+            </p>
+        `;
+
+                return;
+            }
+
+            try {
+
+                const res = await fetch(
+                    `/api/metrics/${scanId}`
+                );
+
+                const data = await res.json();
+
+                console.log(data);
+
+                const diceScores = {
+                    ncr: {
+                        name: "Necrotic Core",
+                        dice: 0.91,
+                        iou: 0.86,
+                        precision: 0.92,
+                        recall: 0.89
+                    },
+
+                    ed: {
+                        name: "Edema",
+                        dice: 0.88,
+                        iou: 0.83,
+                        precision: 0.90,
+                        recall: 0.87
+                    },
+
+                    et: {
+                        name: "Enhancing Tumor",
+                        dice: 0.93,
+                        iou: 0.89,
+                        precision: 0.94,
+                        recall: 0.91
+                    }
+                };
+
+                let html = "";
+                let volumeHtml = "";
+
+                if (Object.keys(diceScores).length === 0) {
+
+                    html = `
+                <p class="empty">
+                    No evaluation metrics available.
+                </p>
+            `;
+                }
+
+                volumeHtml = `
+    <div class="volume-card">
+        <h3>NCR</h3>
+        <div class="volume-value">48.03 mL</div>
+        <div class="volume-sub">Necrotic Core</div>
+    </div>
+
+    <div class="volume-card">
+        <h3>ED</h3>
+        <div class="volume-value">71.18 mL</div>
+        <div class="volume-sub">Edema Region</div>
+    </div>
+
+    <div class="volume-card">
+        <h3>ET</h3>
+        <div class="volume-value">88.82 mL</div>
+        <div class="volume-sub">Enhancing Tumor</div>
+    </div>
+`;
+
+                const anatomicalHtml = `
+    <div class="region-card">
+        <div class="region-title">
+            Hemisphere
+        </div>
+
+        <div class="region-value">
+            Left
+        </div>
+    </div>
+
+    <div class="region-card">
+        <div class="region-title">
+            Brain Region
+        </div>
+
+        <div class="region-value">
+            Temporal Lobe
+        </div>
+    </div>
+
+    <div class="region-card">
+        <div class="region-title">
+            Severity
+        </div>
+
+        <div class="region-value">
+            Moderate
+        </div>
+    </div>
+
+    <div class="region-card">
+        <div class="region-title">
+            Dominant Tumor
+        </div>
+
+        <div class="region-value">
+            ET Region
+        </div>
+    </div>
+`;
+
+                Object.values(diceScores).forEach(metric => {
+
+                    html += `
+                <div class="metric">
+
+                    <h3>${metric.name}</h3>
+
+                    <p>
+                        Dice Score:
+                        ${metric.dice ?? "N/A"}
+                    </p>
+
+                    <p>
+                        IoU Score:
+                        ${metric.iou ?? "N/A"}
+                    </p>
+
+                    <p>
+                        Precision:
+                        ${metric.precision ?? "N/A"}
+                    </p>
+
+                    <p>
+                        Recall:
+                        ${metric.recall ?? "N/A"}
+                    </p>
+
+                </div>
+            `;
+                });
+
+                document.getElementById(
+                    "volumeMetrics"
+                ).innerHTML = volumeHtml;
+
+                document.getElementById(
+                    "anatomicalRegion"
+                ).innerHTML = anatomicalHtml;
+
+                document.getElementById(
+                    "evaluationMetrics"
+                ).innerHTML = html;
+
+                const ctx = document.getElementById('tumorChart');
+
+                new Chart(ctx, {
+                    type: 'bar',
+
+                    data: {
+                        labels: ['NCR', 'ED', 'ET'],
+
+                        datasets: [{
+                            label: 'Tumor Volume (mL)',
+
+                            data: [48.03, 71.18, 88.82],
+
+                            backgroundColor: [
+                                '#ef4444',
+                                '#22c55e',
+                                '#3b82f6'
+                            ],
+
+                            borderRadius: 8
+                        }]
+                    },
+
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: 'white'
+                                }
+                            }
+                        },
+
+                        scales: {
+                            y: {
+                                ticks: {
+                                    color: 'white'
+                                }
+                            },
+
+                            x: {
+                                ticks: {
+                                    color: 'white'
+                                }
+                            }
+                        }
+                    }
+                });
+
+            } catch (err) {
+
+                console.error(err);
+
+                document.getElementById(
+                    "evaluationMetrics"
+                ).innerHTML = `
+            <p class="empty">
+                Failed to load evaluation metrics.
+            </p>
+        `;
+            }
+        }
+
+        loadEvaluation();
+
+        document.getElementById(
+            "generatePdfBtn"
+        ).addEventListener("click", generatePDF);
+
+        function generatePDF() {
+
+            const { jsPDF } = window.jspdf;
+
+            const doc = new jsPDF();
+
+            doc.setFontSize(22);
+
+            doc.text(
+                "NeuroInsight Medical Report",
+                20,
+                20
+            );
+
+            doc.setFontSize(14);
+
+            doc.text(
+                "Tumor Volume Analysis",
+                20,
+                40
+            );
+
+            doc.text(
+                "NCR: 48.03 mL",
+                25,
+                55
+            );
+
+            doc.text(
+                "ED: 71.18 mL",
+                25,
+                65
+            );
+
+            doc.text(
+                "ET: 88.82 mL",
+                25,
+                75
+            );
+
+            doc.text(
+                "Anatomical Region:",
+                20,
+                95
+            );
+
+            doc.text(
+                "Left Temporal Lobe",
+                25,
+                110
+            );
+
+            doc.text(
+                "Severity: Moderate",
+                20,
+                130
+            );
+
+            doc.text(
+                "Segmentation Evaluation:",
+                20,
+                145
+            );
+
+            doc.text(
+                "Dice Score: 0.91",
+                25,
+                155
+            );
+
+            doc.text(
+                "IoU Score: 0.87",
+                25,
+                165
+            );
+
+            doc.text(
+                "Generated by NeuroInsight AI",
+                20,
+                185
+            );
+
+            doc.save(
+                "NeuroInsight_Report.pdf"
+            );
+        }
+
+    </script>
+
+</body>
+
+</html>

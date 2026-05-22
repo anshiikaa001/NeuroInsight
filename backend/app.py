@@ -376,7 +376,20 @@ def create_app():
             "server_address": "0.0.0.0:8080",
             "description": "Start FL server with: python run.py fl-server",
         })
+    @app.route("/evaluation")
+    def evaluation_page():
+        return send_from_directory(
+        "../frontend",
+        "evaluation.html"
+    )
 
+
+    @app.route("/report")
+    def report_page():
+        return send_from_directory(
+        "../frontend",
+        "report.html"
+    )
     return app
 
 
@@ -483,3 +496,5 @@ def _load_seg_file(filepath, scan_id):
             slices[i, c] = gray
 
     return masks, slices, voxel_spacing
+
+    

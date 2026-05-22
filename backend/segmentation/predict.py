@@ -152,9 +152,22 @@ def compute_metrics(masks, ground_truth=None, voxel_spacing=None):
             intersection = (pred * gt).sum()
             denom = pred.sum() + gt.sum()
             dice = (2.0 * intersection / denom) if denom > 0 else 1.0
-            metrics["dice_scores"][label_id] = {
-                "name": label_name,
-                "dice": round(float(dice), 4),
-            }
+            union = pred.sum() + gt.sum() - intersection
+
+            iou = (intersection / union) if union > 0 else 1.0
+            
+            tp = intersection
+            fp = ((pred == 1) & (gt == 0)).sum()
+            fn = ((pred == 0) & (gt == 1)).sum()
+
+            precision = tp / (tp + fp) if (tp + fp) > 0 else 1.0
+            recall = tp / (tp + fn) if (tp + fn) > 0 else 1.0
+        metrics["dice_scores"][label_id] = {
+            "name": label_name,
+            "dice": round(float(dice), 4),
+            "iou": round(float(iou), 4),
+            "precision": round(float(precision), 4),
+            "recall": round(float(recall), 4),
+        }
 
     return metrics
